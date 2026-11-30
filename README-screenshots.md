@@ -1,75 +1,55 @@
-## Incident walkthrough
+## Incident Walkthrough
 
-This was a controlled outage of a local NGINX test service, not a production incident. The screenshots show how monitoring, alerts and recovery worked.
+I intentionally stopped the NGINX web server to test outage detection, automated alerts, troubleshooting and recovery.
 
-### Outage dashboard
+### 1. Outage Detection
 
-Two local application checks failed while the other monitors remained available.
+The dashboard detected two failed services while the network and DNS remained operational.
 
-![Outage dashboard](screenshots/01-outage-dashboard.png)
+![Outage Dashboard](./screenshots/01-outage-dashboard.png)
 
-### HTTP outage alert
+### 2. Automated Email Alerts
 
-The email reported a refused connection to the local web server.
+HTTP and TCP failures triggered separate email notifications.
 
-![HTTP outage alert](screenshots/02-http-outage-alert.png)
+![HTTP Alert](./screenshots/02-http-outage-alert.png)
 
-### TCP outage alert
+![TCP Alert](./screenshots/03-tcp-outage-alert.png)
 
-The email reported that the application port was unavailable.
+### 3. Troubleshooting
 
-![TCP outage alert](screenshots/03-tcp-outage-alert.png)
+I checked the application port, HTTP availability and running NGINX processes.
 
-### TCP connectivity failure
+![TCP Failure](./screenshots/04-tcp-failure.png)
 
-The TCP monitor recorded the failed checks and downtime.
+![HTTP Failure](./screenshots/05-http-failure.png)
 
-![TCP connectivity failure](screenshots/04-tcp-failure.png)
+![Process Check](./screenshots/06-nginx-process-check.png)
 
-### HTTP application failure
+### 4. Service Recovery
 
-The HTTP monitor recorded the web application outage.
+After restarting NGINX, the affected monitors returned to an operational state.
 
-![HTTP application failure](screenshots/05-http-failure.png)
+![Recovery Dashboard](./screenshots/07-recovery-dashboard.png)
 
-### NGINX process check
+### 5. Recovery Notifications
 
-I stopped the local test service and confirmed that no NGINX processes remained.
+Automated emails confirmed that both services were available again.
 
-![NGINX process check](screenshots/06-nginx-process-check.png)
+![HTTP Recovery Alert](./screenshots/08-http-recovery-alert.png)
 
-### Service recovery
+![TCP Recovery Alert](./screenshots/09-tcp-recovery-alert.png)
 
-All monitors returned to an operational state after the local service was restarted.
+### 6. Monitoring History
 
-![Service recovery](screenshots/07-recovery-dashboard.png)
+The monitoring graphs recorded the downtime and service recovery.
 
-### HTTP recovery alert
+![TCP Recovery](./screenshots/10-tcp-recovery.png)
 
-The web application returned HTTP 200 OK.
+![HTTP Recovery](./screenshots/11-http-recovery.png)
 
-![HTTP recovery alert](screenshots/08-http-recovery-alert.png)
+### 7. Operational Readiness
 
-### TCP recovery alert
+I ran a PowerShell script to verify network connectivity, DNS resolution, TCP connectivity and application availability.
 
-The TCP connection to the application port succeeded again.
-
-![TCP recovery alert](screenshots/09-tcp-recovery-alert.png)
-
-### TCP recovery history
-
-The TCP monitor shows successful checks after the outage.
-
-![TCP recovery history](screenshots/10-tcp-recovery.png)
-
-### HTTP recovery history
-
-The HTTP monitor shows the outage and recovery in its event history.
-
-![HTTP recovery history](screenshots/11-http-recovery.png)
-
-### PowerShell readiness report
-
-The gateway, DNS, TCP and HTTP checks all passed.
-
-![PowerShell readiness report](screenshots/12-health-check.png)
+![Health Check](./screenshots/12-health-check.png)
