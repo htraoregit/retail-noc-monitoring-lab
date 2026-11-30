@@ -1,51 +1,111 @@
 # Retail NOC Monitoring Lab
 
-I built this small lab to practice the work involved in an overnight Network Operations Center (NOC). The goal was to detect a service outage, figure out what went wrong, restore the service, and report its status before the next shift.
+## Overview
 
-## Tools used
+I built this lab to practice the daily responsibilities of an overnight Network Operations Center (NOC) technician, including infrastructure monitoring, incident response, troubleshooting and shift reporting.
 
-- Uptime Kuma: monitors services and sends alerts.
-- Node.js: runs Uptime Kuma on Windows.
-- NGINX: acts as a test retail web application.
-- Gmail SMTP: delivers outage and recovery notifications.
-- PowerShell: runs health checks and creates a readiness report.
+## Tools Used
 
-## What I monitored
+- Uptime Kuma — infrastructure monitoring and alerting.
+- Node.js — runs Uptime Kuma on Windows.
+- NGINX — simulated retail web application.
+- Gmail SMTP — automated outage and recovery alerts.
+- PowerShell — health checks and readiness reporting.
 
-| Monitor | Check | Purpose |
-| --- | --- | --- |
-| External Service Availability | HTTPS | Checks whether an external website responds. |
-| Network Gateway | ICMP (ping) | Checks whether the local router is reachable. |
-| DNS Infrastructure | DNS | Checks whether a public DNS server can resolve a domain. |
-| Retail Store Application | HTTP | Checks whether the test web application responds. |
-| Internal Application Port | TCP port 80 | Checks whether the web server port is reachable. |
+## Monitoring Configuration
 
-## Outage test
+| Monitor | Protocol | Purpose |
+|---|---|---|
+| External Service Availability | HTTPS | External website availability |
+| Network Gateway | ICMP | Network connectivity |
+| DNS Infrastructure | DNS | Domain name resolution |
+| Retail Store Application | HTTP | Application availability |
+| Internal Application Port | TCP | Port connectivity |
 
-I intentionally stopped NGINX to test the monitoring setup. Uptime Kuma detected both HTTP and TCP failures and sent two email alerts. The gateway, DNS and external website checks stayed healthy.
+## Incident Walkthrough
 
-I restarted NGINX and ran the PowerShell health check to confirm that the web application returned HTTP 200 and port 80 was reachable again.
+### 1. Outage Detection
 
-One improvement I would make is grouping related alerts into a single incident. In this test, two alerts were caused by the same service interruption.
+I intentionally stopped NGINX to test whether the monitoring system would detect a service outage.
 
-## Run the readiness check
+![Outage Dashboard](./01-outage-dashboard.png)
 
-From Command Prompt, open this project folder and run:
+### 2. Automated Alerts
 
-```cmd
+The HTTP and TCP monitors detected the outage and sent email notifications.
+
+![HTTP Outage Alert](./02-http-outage-alert.png)
+
+![TCP Outage Alert](./03-tcp-outage-alert.png)
+
+### 3. Troubleshooting
+
+The network and DNS monitors remained operational while the application and TCP checks failed.
+
+![TCP Failure](./04-tcp-failure.png)
+
+![HTTP Failure](./05-http-failure.png)
+
+I checked the running NGINX processes to investigate the service interruption.
+
+![Process Check](./06-nginx-process-check.png)
+
+### 4. Service Recovery
+
+I restarted NGINX and verified that both affected monitors returned to an operational state.
+
+![Recovery Dashboard](./07-recovery-dashboard.png)
+
+### 5. Recovery Notifications
+
+Automated email notifications confirmed that the services were available again.
+
+![HTTP Recovery Alert](./08-http-recovery-alert.png)
+
+![TCP Recovery Alert](./09-tcp-recovery-alert.png)
+
+### 6. Monitoring History
+
+Uptime Kuma recorded the downtime and recovery of both services.
+
+![TCP Recovery](./10-tcp-recovery.png)
+
+![HTTP Recovery](./11-http-recovery.png)
+
+### 7. Operational Readiness
+
+I ran a PowerShell script to verify network connectivity, DNS resolution, TCP connectivity and application availability.
+
+![PowerShell Health Check](./12-health-check.png)
+
+## Run the Health Check
+
+Run the following command from the project directory:
+
+```powershell
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\health-check.ps1
 ```
 
-The script checks the local gateway, DNS, TCP port 80 and the retail web application. It saves the results to `shift-report.txt`. The gateway address can be changed in the script if needed.
+The script saves the results to `shift-report.txt`. The gateway address can be updated if needed.
 
-## Project files
+## Documentation
 
-- `health-check.ps1` - PowerShell health checks.
-- `shift-report.txt` - Results from the lab's successful readiness check.
-- `runbook.md` - Steps for handling common outages.
-- `shift-handoff.md` - Summary of the test incident and recovery.
-- `screenshots/` - Evidence from the lab.
+- [PowerShell Health Check](health-check.ps1)
+- [Readiness Report](shift-report.txt)
+- [Incident Response Runbook](runbook.md)
+- [Shift Handoff Report](shift-handoff.md)
+
+## Lessons Learned
+
+One service outage generated two separate alerts because both the HTTP and TCP monitors detected the failure. In a larger environment, grouping related alerts could reduce duplicate notifications and alert fatigue.
+
+## Future Improvements
+
+- Schedule automated readiness checks before business hours.
+- Monitor scheduled backup jobs.
+- Group related alerts into a single incident.
+- Expand monitoring across multiple locations.
 
 ## Scope
 
-This is an independent home lab. The retail application is simulated and runs on one Windows computer. It is not connected to Mavis Tire or any production systems. The readiness script is run on demand; it is not scheduled yet.
+This is an independent home lab using a simulated retail application. It is not connected to Mavis Tire or any production infrastructure.
