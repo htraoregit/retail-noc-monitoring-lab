@@ -1,4 +1,4 @@
-# Retail NOC Monitoring Lab
+﻿# Retail NOC Monitoring Lab
 
 ## Overview
 
@@ -22,12 +22,35 @@ I built a small NOC lab to get hands-on experience with infrastructure monitorin
 | Retail Application | HTTP | Application availability |
 | Internal Application Port | TCP | Port connectivity |
 
-## Incident Simulation
+## Incident Walkthrough
 
-I intentionally stopped the NGINX server to simulate an application outage. Uptime Kuma detected the HTTP and TCP failures and sent email alerts while the network and DNS checks remained healthy.
+### Outage Detection
 
-I checked the running processes, restarted NGINX, and verified that both services recovered.
+I stopped NGINX to simulate an application outage.
 
+![Outage](screenshots/01-outage-dashboard.png)
+
+### Email Alert
+
+Uptime Kuma detected the failure and sent an email.
+
+![Alert](screenshots/02-http-outage-alert.png)
+
+### Service Recovery
+
+I restarted NGINX and verified that the services recovered.
+
+![Recovery](screenshots/07-recovery-dashboard.png)
+
+![Recovery Alert](screenshots/08-http-recovery-alert.png)
+
+### Health Check
+
+I ran a PowerShell script to verify service availability.
+
+![Health Check](screenshots/12-health-check.png)
+
+[View all screenshots](screenshots/)
 ## PowerShell Health Check
 
 The script checks network connectivity, DNS resolution, TCP port availability, and HTTP response status. It also generates a readiness report for shift handoff.
@@ -41,7 +64,7 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\health-check.ps1
 ## Project Files
 
 - [Health Check Script](health-check.ps1)
-- [Readiness Report](shift-report.txt)
+- [Readiness Report](reports/shift-report.txt)
 - [Incident Response Runbook](runbook.md)
 - [Shift Handoff Report](shift-handoff.md)
 
@@ -59,3 +82,4 @@ A single application outage triggered two separate alerts. Grouping related aler
 ## Scope
 
 This is an independent home lab running on Windows, not a production environment.
+
