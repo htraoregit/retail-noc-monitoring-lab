@@ -28,7 +28,7 @@ I built this lab to practice the daily responsibilities of an overnight Network 
 
 I intentionally stopped NGINX to test whether the monitoring system would detect a service outage.
 
-![Outage Dashboard](./01-outage-dashboard.png)
+![Outage Dashboard](./screenshots/1-outage-dashboard.png)
 
 ### 2. Automated Alerts
 
